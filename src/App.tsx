@@ -7,6 +7,7 @@ import RecipeList from './pages/RecipeList'
 import RecipeDetail from './pages/RecipeDetail'
 import Upload from './pages/Upload'
 import WhatToCook from './pages/WhatToCook'
+import ShoppingList from './pages/ShoppingList'
 
 export default function App() {
   const [session, setSession] = useState<Session | null | undefined>(undefined)
@@ -36,6 +37,7 @@ export default function App() {
           <nav className="hidden gap-1 sm:flex">
             <Tab to="/">Rezepte</Tab>
             <Tab to="/kochen">Was koche ich?</Tab>
+            <Tab to="/einkauf">Einkaufsliste</Tab>
             <Tab to="/scannen">Hinzufügen</Tab>
           </nav>
           <button className="btn-ghost ml-auto" onClick={() => supabase.auth.signOut()}>Abmelden</button>
@@ -45,12 +47,14 @@ export default function App() {
             <Route path="/" element={<RecipeList />} />
             <Route path="/rezept/:id" element={<RecipeDetail />} />
             <Route path="/kochen" element={<WhatToCook />} />
+            <Route path="/einkauf" element={<ShoppingList />} />
             <Route path="/scannen" element={<Upload />} />
           </Routes>
         </main>
-        <nav className="fixed inset-x-0 bottom-0 grid grid-cols-3 border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">
+        <nav className="fixed inset-x-0 bottom-0 grid grid-cols-4 border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">
           <Tab to="/" mobile>Rezepte</Tab>
           <Tab to="/kochen" mobile>Was koche ich?</Tab>
+          <Tab to="/einkauf" mobile>Einkauf</Tab>
           <Tab to="/scannen" mobile>Hinzufügen</Tab>
         </nav>
       </div>
