@@ -6,8 +6,7 @@ import { reExtract, type ImportPhase } from '../lib/importRecipe'
 import { useRecipe, useSignedUrls } from '../lib/queries'
 import { BUCKET, supabase } from '../lib/supabase'
 import type { RecipeIngredient } from '../lib/types'
-
-type Persons = 2 | 3 | 4
+import { shopping, useShopping, type Persons } from '../lib/shopping'
 
 export default function RecipeDetail() {
   const { id = '' } = useParams()
@@ -16,6 +15,7 @@ export default function RecipeDetail() {
   const [asImage, setAsImage] = useState(true)
   const [editing, setEditing] = useState(false)
   const [busy, setBusy] = useState<string | null>(null)
+  const onList = useShopping().recipes.find((x) => x.id === id)
   const qc = useQueryClient()
   const navigate = useNavigate()
 
@@ -76,6 +76,14 @@ export default function RecipeDetail() {
           )}
           {r.status === 'failed' && <p className="text-sm text-red-700">Auslesen fehlgeschlagen: {r.extraction_error}</p>}
           <div className="flex flex-wrap gap-2 pt-1">
+            {onList ? (
+              <>
+                <Link to="/einkauf" className="btn bg-lime-100 text-lime-900 hover:bg-lime-200">✓ Auf der Einkaufsliste ({onList.persons} P)</Link>
+                <button className="btn-ghost" onClick={() => shopping.remove(r.id)}>Von Liste nehmen</button>
+              </>
+            ) : (
+              <button className="btn-primary" onClick={() => shopping.add(r.id, persons)}>Auf die Einkaufsliste ({persons} P)</button>
+            )}
             {(r.status === 'failed' || r.status === 'extracted') && <button className="btn-ghost" onClick={retry} disabled={!!busy}>{busy ?? 'Neu auslesen'}</button>}
             <button className="btn-ghost" onClick={() => setEditing((e) => !e)}>{editing ? 'Fertig' : 'Zutaten bearbeiten'}</button>
             {r.pdf_path && urls[r.pdf_path] && <a className="btn-ghost" href={urls[r.pdf_path]} target="_blank" rel="noreferrer">Original-PDF</a>}

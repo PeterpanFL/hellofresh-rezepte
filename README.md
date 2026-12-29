@@ -48,6 +48,12 @@ Liegt der Scan-Ordner unter „Downloads“, „Dokumente“ oder „Schreibtisc
 („Operation not permitted“ im Protokoll). Dann entweder in Systemeinstellungen → Datenschutz & Sicherheit → Festplattenvollzugriff
 `/bin/bash` hinzufügen, oder ScanSnap Home in einen Ordner außerhalb davon speichern lassen (z. B. `~/Scans/Hello Fresh`) und `install.sh` erneut ausführen.
 
+## Einkaufsliste
+
+Im Rezept „Auf die Einkaufsliste“ tippen (mit der gewählten Personenzahl). Die Seite „Einkaufsliste“ fasst gleiche Zutaten über alle gewählten Rezepte zusammen und addiert Mengen mit gleicher Einheit. Basiszutaten und Zutaten aus dem Vorrat („Was koche ich?“) bleiben draußen. Die Liste wird im Browser gespeichert (pro Gerät).
+
+Export: „In Erinnerungen“ startet den Kurzbefehl „Einkaufsliste“ (`shortcuts://run-shortcut`), der jede Zeile als Erinnerung anlegt; die Einrichtung steht auf der Seite. Außerdem Teilen, Kopieren und Textdatei.
+
 ## Kartenlayout
 
 Die Ausschnitte stehen in `LAYOUT` in `src/lib/pdf.ts` als Anteile der Seite, gemessen an Karte 52
